@@ -14,7 +14,7 @@ const TestimonialsSection = lazy(() => import('@/components/sections/Testimonial
 const AboutSection = lazy(() => import('@/components/sections/AboutSection'));
 const TechStackSection = lazy(() => import('@/components/sections/TechStackSection'));
 const IndustryExpertise = lazy(() => import('@/components/sections/IndustryExpertise'));
-const FaqSection = lazy(() => import('@/components/sections/FaqSection')); // Assuming you added this from the previous step!
+const FaqSection = lazy(() => import('@/components/sections/FaqSection')); 
 const ContactSection = lazy(() => import('@/components/sections/ContactSection'));
 const Footer = lazy(() => import('@/components/layout/Footer'));
 
@@ -27,7 +27,8 @@ function HeroContent() {
         initial={{ opacity: 0, y: 60 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
-        className="w-full max-w-5xl"
+        /* Added flex, flex-col, and items-center to force strict centering of all children */
+        className="w-full max-w-5xl mx-auto flex flex-col items-center text-center"
       >
         <motion.p
           className="text-knvrtly-accent text-[10px] sm:text-xs lg:text-sm font-semibold tracking-[0.3em] sm:tracking-[0.4em] uppercase mb-4 sm:mb-6"
@@ -62,7 +63,7 @@ function HeroContent() {
         </h1>
 
         <motion.p
-          className="text-knvrtly-mid text-sm sm:text-base lg:text-xl max-w-xs sm:max-w-md lg:max-w-xl mx-auto leading-relaxed mb-8 sm:mb-10"
+          className="text-knvrtly-mid text-sm sm:text-base lg:text-xl max-w-md lg:max-w-2xl leading-relaxed mb-8 sm:mb-10 text-center"
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.7, duration: 0.8 }}
@@ -72,7 +73,7 @@ function HeroContent() {
         </motion.p>
 
         <motion.div
-          className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4"
+          className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full"
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.9, duration: 0.8 }}
@@ -105,45 +106,6 @@ function HeroContent() {
           >
             Our Services
           </motion.a>
-        </motion.div>
-
-        {/* Hero featured images strip */}
-        <motion.div
-          className="mt-12 sm:mt-16 lg:mt-20 flex items-center justify-center gap-3 sm:gap-4"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.2, duration: 0.8 }}
-        >
-          <div className="flex -space-x-3">
-            {[
-              'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=80&q=80',
-              'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=80&q=80',
-              'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=80&q=80',
-              'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=80&q=80',
-            ].map((src, i) => (
-              <motion.img
-                key={i}
-                src={src}
-                alt={`Client ${i + 1}`}
-                className="w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 border-knvrtly-black object-cover"
-                initial={{ opacity: 0, x: -10 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 1.3 + i * 0.1 }}
-              />
-            ))}
-          </div>
-          <div className="text-left">
-            <div className="flex items-center gap-0.5">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <span key={i} className="text-knvrtly-accent text-[10px] sm:text-xs">
-                  ★
-                </span>
-              ))}
-            </div>
-            <p className="text-knvrtly-mid text-[10px] sm:text-xs">
-              <span className="text-knvrtly-white font-bold">150+</span> projects delivered
-            </p>
-          </div>
         </motion.div>
       </motion.div>
 
@@ -258,12 +220,12 @@ export default function App() {
         <ClientLogos />
       </Suspense>
 
-     {/* Services */}
+      {/* Services */}
       <Suspense fallback={<SectionSpinner />}>
         <BentoServices />
       </Suspense>
 
-      {/* Tech Stack Marquee (New) */}
+      {/* Tech Stack Marquee */}
       <Suspense fallback={null}>
         <TechStackSection />
       </Suspense>
@@ -282,7 +244,7 @@ export default function App() {
 
       <SectionDivider />
 
-      {/* Industries (New) */}
+      {/* Industries */}
       <Suspense fallback={<SectionSpinner />}>
         <IndustryExpertise />
       </Suspense>
@@ -312,7 +274,7 @@ export default function App() {
       {/* Marquee 2 */}
       <MarqueeStrip />
 
-      {/* Contact (No more Portal below this!) */}
+      {/* Contact */}
       <Suspense fallback={<div className="h-[50vh]" />}>
         <ContactSection />
       </Suspense>
